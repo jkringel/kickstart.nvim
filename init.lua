@@ -748,6 +748,7 @@ do
     ts_ls = {}, -- typescript-language-server, for projects pinned to TypeScript < 7
     eslint = {}, -- only attaches in projects with an ESLint config
     jsonls = {},
+    sourcekit = {}, -- Swift via Xcode's sourcekit-lsp; roots at buildServer.json so xcode-build-server supplies flags
 
     stylua = {}, -- Used to format Lua code
 
@@ -808,7 +809,8 @@ do
   -- You can press `g?` for help in this menu.
   local ensure_installed = vim.tbl_keys(servers or {})
   -- rust-analyzer comes from rustup, not Mason, so it always matches the active toolchain
-  ensure_installed = vim.tbl_filter(function(name) return name ~= 'rust_analyzer' end, ensure_installed)
+  -- sourcekit-lsp ships with Xcode, not Mason
+  ensure_installed = vim.tbl_filter(function(name) return name ~= 'rust_analyzer' and name ~= 'sourcekit' end, ensure_installed)
   -- jdtls comes from Homebrew, not Mason, so it stays updated with brew and matches the Claude Code jdtls-lsp plugin
   vim.list_extend(ensure_installed, {
     'java-debug-adapter', -- jdtls plugin that adds the DAP server; handed to jdtls as a bundle below
@@ -1103,6 +1105,7 @@ do
     'javascript',
     'json',
     'rust',
+    'swift',
     'toml',
   }
   require('nvim-treesitter').install(parsers)
