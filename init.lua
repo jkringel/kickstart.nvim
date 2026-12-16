@@ -485,6 +485,9 @@ do
         init_options = { bundles = bundles },
         settings = {
           java = {
+            -- Limit workspace symbols, references, and call hierarchy to project sources. With the default
+            -- (`all`), short workspace-symbol queries also match every type in the Maven JARs and JDK.
+            search = { scope = 'projectOnly' },
             configuration = {
               -- The services target Java 11 (the IntelliJ run configs pin JRE 11) but jdtls runs on brew's openjdk (cmd above).
               -- Without this mapping the JavaSE-11 execution environment falls back to that JDK and debug
